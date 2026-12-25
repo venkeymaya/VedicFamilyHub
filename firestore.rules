@@ -1,0 +1,63 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    function signedIn() { return request.auth != null; }
+    function inFamily(fid) {
+      return signedIn() &&
+        request.auth.uid in get(/databases/$(db)/documents/families/$(fid)).data.memberUids;
+    }
+    function isFamilyOwner(fid) {
+      return signedIn() &&
+        get(/databases/$(db)/documents/families/$(fid)).data.ownerUid == request.auth.uid;
+    }
+
+    match /users/{uid} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    match /families/{fid} {
+      allow create: if signedIn()
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.memberUids == [request.auth.uid];
+      allow read: if inFamily(fid);
+      // Members may change name/calendar/location but not membership or code.
+      allow update: if inFamily(fid)
+        && !request.resource.data.diff(resource.data).affectedKeys()
+             .hasAny(['memberUids', 'ownerUid', 'inviteCode']);
+
+      match /members/{mid} {
+        allow read, create: if inFamily(fid);
+        allow update: if inFamily(fid) && (
+          isFamilyOwner(fid) ||
+          resource.data.createdBy == request.auth.uid ||
+          resource.data.linkedUid == request.auth.uid ||
+          // Allow a family member to claim an unlinked profile ("Who are you?").
+          (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['linkedUid']) &&
+           request.resource.data.linkedUid == request.auth.uid &&
+           resource.data.get('linkedUid', null) == null)
+        );
+        allow delete: if inFamily(fid) && (
+          isFamilyOwner(fid) ||
+          resource.data.createdBy == request.auth.uid ||
+          resource.data.linkedUid == request.auth.uid
+        );
+      }
+      match /daily/{doc} {
+        allow read: if inFamily(fid);
+      }
+      match /wishes/{wid} {
+        allow read: if inFamily(fid);
+        allow create: if inFamily(fid)
+          && request.resource.data.authorUid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 500;
+        allow delete: if inFamily(fid) && resource.data.authorUid == request.auth.uid;
+        allow update: if false;
+      }
+    }
+
+    // Server-only.
+    match /panchangCache/{id} { allow read, write: if false; }
+  }
+}

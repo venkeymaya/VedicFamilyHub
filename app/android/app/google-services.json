@@ -1,0 +1,70 @@
+{
+  "project_info": {
+    "project_number": "752904427102",
+    "project_id": "vedicfamilyhub",
+    "storage_bucket": "vedicfamilyhub.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:752904427102:android:42810c2a7a4837ecfc46cf",
+        "android_client_info": {
+          "package_name": "com.vedicfamilyhub.vedic_family_hub"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "752904427102-2la5tqc6dhsgo0ucuos6vu319nuqfdlo.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.vedicfamilyhub.vedic_family_hub",
+            "certificate_hash": "a42c7e17d44f596c23fd87d72c500f5cf8444b0e"
+          }
+        },
+        {
+          "client_id": "752904427102-hgenf2o3bq888dtplb59irnueg34bfr7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.vedicfamilyhub.vedic_family_hub",
+            "certificate_hash": "a6f083c9bee72c14ae3026b11211f29d914fb83b"
+          }
+        },
+        {
+          "client_id": "752904427102-ioa73qtqq1982r3p7ndgqnsr62a0abp7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.vedicfamilyhub.vedic_family_hub",
+            "certificate_hash": "9d6213473868cedb0b83717c0d005b7e4bbe6bbb"
+          }
+        },
+        {
+          "client_id": "752904427102-8r1itjv7rqn1ib17kdv5rhu9m9ddc8fd.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCvbBl8_nua26GkC2F1Xgv88UOzY5gxBCg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "752904427102-8r1itjv7rqn1ib17kdv5rhu9m9ddc8fd.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "752904427102-ov5m679f1nmqmtp0r8p3d9mag647m0ju.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.vedicfamilyhub.vedicFamilyHub"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
